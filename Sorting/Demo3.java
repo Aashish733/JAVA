@@ -8,7 +8,7 @@ import java.util.List;
 //Comaprable - when class have power to compare it obj to itself
 //comparator -  when it specify which logic of sorting 
 
-class Student {
+class Student implements Comparable<Student>{
   int age;
   String name;
 
@@ -19,6 +19,14 @@ class Student {
 
   public String toString(){
     return "Student [age=" + age + ", name=" + name + "]";
+  }
+
+  @Override
+  public int compareTo(Student that) {
+    if(this.age > that.age)
+      return 1;
+    else
+      return -1;
   }
 }
 
@@ -45,7 +53,8 @@ public class Demo3 {
         studs.add(new Student(50, "jacob"));
         
 
-        Collections.sort(studs, com);
+        // Collections.sort(studs, com);
+        Collections.sort(studs);
 
         for(Student s: studs){
           System.out.println(s);
