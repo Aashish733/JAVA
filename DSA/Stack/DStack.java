@@ -18,6 +18,18 @@ public class DStack {
     stackCapacity *=2;
   }
 
+  private void shrinkStack(){
+    int length  = size();
+    if(length <= (stackCapacity/2)/2 );
+    stackCapacity = stackCapacity/2;
+    int newStack[] = new int[stackCapacity * 2];
+    System.arraycopy(stack, 0, newStack, 0, length);
+    stack = newStack;
+  }
+
+
+
+
   public void push(int data){
 
     if(size() == stackCapacity){
@@ -39,6 +51,7 @@ public class DStack {
     top--;
     data = stack[top];
     stack[top] = 0;
+    shrinkStack();
     }
     return data;
 
@@ -53,9 +66,11 @@ public class DStack {
 
   public void show(){
     for( int n : stack){
-      System.out.println(n+" ");
+      System.out.print(n+" ");
     }
+    System.out.println();
   }
+  
 
  
 }

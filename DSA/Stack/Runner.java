@@ -26,9 +26,19 @@ public class Runner {
 
     // stack.push(19);
 
-    // stack.pop();
-    // stack.pop();
+    stack.pop();
+    stack.show();
 
+    stack.pop();
+    stack.show();
+
+      stack.pop();
+    stack.show();
+        stack.pop();
+    stack.show();
+
+   
+    
 
     // stack.show();
   }
